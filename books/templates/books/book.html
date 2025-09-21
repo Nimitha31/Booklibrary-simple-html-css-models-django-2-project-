@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Library</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body>
+    <h1>📚 Welcome to the Book Library</h1>
+    <p>Here’s a quick guide to how long each book might take to read:</p>
+
+    <ul>
+        {% for bo in books %}
+            <li>
+                <strong>{{ bo.title }}</strong> by {{ bo.author }}
+                ({{ bo.pages }} pages) –
+                {% if bo.pages < 150 %}
+                    <span>Short Read</span>
+                {% elif bo.pages <= 300 %}
+                    <span>Medium Read</span>
+                {% else %}
+                    <span>Long Read</span>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>No books available right now.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
